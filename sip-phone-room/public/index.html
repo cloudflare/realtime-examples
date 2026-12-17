@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support line · Cloudflare Realtime</title>
+    <link rel="stylesheet" href="/room.css" />
+    <script type="module" src="/room.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg aria-hidden="true" viewBox="0 0 28 24">
+          <path d="M2 10v4m6-9v14m6-17v20m6-15v10m6-7v4" />
+        </svg>
+        Cloudflare Realtime
+        <span>Experimental SIP</span>
+      </header>
+
+      <section aria-labelledby="title">
+        <div class="heading">
+          <h1 id="title">Support line</h1>
+          <span id="state" role="status">Idle</span>
+        </div>
+        <p class="intro">
+          Calls are answered automatically. All signed-in operators on this line
+          can hear and speak to the caller.
+        </p>
+
+        <div class="row">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="9" y="2" width="6" height="13" rx="3" />
+            <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3" />
+          </svg>
+          <div>
+            <h2>Your microphone</h2>
+            <p id="mic" role="status">Off until you join</p>
+          </div>
+          <button id="mute" aria-describedby="mic" disabled>Mute</button>
+        </div>
+
+        <div class="row">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" />
+          </svg>
+          <div>
+            <h2>Caller audio</h2>
+            <p id="playback" role="status" tabindex="-1">Not connected</p>
+          </div>
+          <button id="play" aria-describedby="playback" hidden>Play audio</button>
+          <audio id="caller" playsinline></audio>
+        </div>
+
+        <p id="message" role="alert"></p>
+        <button id="join" disabled>Join line</button>
+        <noscript>Enable JavaScript to join the line.</noscript>
+      </section>
+
+      <footer>
+        The caller can hang up by phone. The call also ends when the last
+        connected operator leaves.
+      </footer>
+    </main>
+  </body>
+</html>

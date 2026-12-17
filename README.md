@@ -39,6 +39,14 @@ The Worker holds SFU credentials and authenticates requests. A Durable Object
 owns room presence, track discovery, authorization, reconnect, and cleanup,
 with hibernating WebSockets sending revision-only change notifications.
 
+### Answer a phone call in a browser
+
+Start with [`sip-phone-room/`](sip-phone-room/). Join a shared support line,
+call a number from a compatible SIP provider, and check audio in both directions.
+Hang up and dial again without reloading. A Worker verifies signed webhooks
+and Access identities. A Durable Object answers one call at a time and selects
+which microphones the caller hears. The SIP leg uses unencrypted RTP audio.
+
 ### Run a game in a Container
 
 Start with [`cloud-gaming/`](cloud-gaming/). It runs Freedoom in a Cloudflare
@@ -88,6 +96,7 @@ public control and cleanup operations still need application authorization.
 | --- | --- | --- | --- |
 | Connect an embedded device | [`esp32-radio/`](esp32-radio/) | Firmware peer ownership, SFU negotiation, audio and DataChannels, with server-side credentials | Experimental |
 | Build a custom video room | [`video-room/`](video-room/) | Authorized publishing and subscribing, Durable Object presence, reconnect, and cleanup | Experimental |
+| Connect a phone to a browser | [`sip-phone-room/`](sip-phone-room/) | Inbound SIP calls, signed webhooks, audio mixing, and hangup recovery | Experimental |
 | Run cloud gaming | [`cloud-gaming/`](cloud-gaming/) | Container media publication, Access-authenticated viewing, one controlling tab, and DataChannel reliability | Experimental |
 | Talk to a voice agent | [`pipecat-voice-agent/`](pipecat-voice-agent/) | Pipecat in a Python Durable Object, WebSocket media adapters, Workers AI speech, interruptions, and tools | Experimental |
 | Process WebRTC video | [`video-to-jpeg/`](video-to-jpeg/) | Browser video, a Worker, a Durable Object, and a WebSocket media adapter | Experimental |

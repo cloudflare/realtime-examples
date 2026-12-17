@@ -1,0 +1,37 @@
+version: 1
+id: sip-phone-room
+title: Answer a phone call in a browser
+summary: Exchange audio with one incoming caller on a shared, Access-protected support line.
+maturity: experimental
+status: active
+topology:
+  publishers: many
+  subscribers: many
+  media: [audio]
+  datachannels: false
+components:
+  - browser
+  - Worker
+  - Durable Object
+  - Realtime SFU
+  - Cloudflare Access
+  - SIP provider
+entrypoints:
+  source: https://github.com/cloudflare/realtime-examples/tree/main/sip-phone-room
+  demo: null
+  docs: null
+security:
+  browser_has_sfu_secret: false
+  authentication: PRODUCTION.md#authentication
+  authorization: PRODUCTION.md#authorization
+lifecycle:
+  reconnect: ARCHITECTURE.md#reconnect
+  cleanup: ARCHITECTURE.md#cleanup
+ci:
+  node_version: "22"
+  install: npm ci
+  checks:
+    - name: Check
+      run: npm run check
+  browser_asset_paths: [public]
+maintainer: null
