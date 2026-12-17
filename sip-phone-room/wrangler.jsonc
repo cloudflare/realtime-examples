@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sip-phone-room",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-18",
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": ["/api/*", "/webhooks/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "LINE", "class_name": "PhoneRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PhoneRoom"] }]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "realtime-sip-phone-room",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "build": "wrangler deploy --dry-run --outdir .wrangler/build",
+    "deploy": "wrangler deploy --secrets-file .dev.vars",
+    "test": "tsx --test tests/*.test.ts tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && node --check public/room.js && npm run build"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "miniflare": "5.20261210.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.175.0"
+  }
+}
