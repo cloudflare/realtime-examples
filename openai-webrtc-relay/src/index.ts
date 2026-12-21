@@ -44,7 +44,7 @@ class CallsSession {
 		this.endpoint = endpoint
 	}
 	async NewTracks(body: any): Promise<NewTracksResponse> {
-		const newTracksURL = new URL(`${this.endpoint}/sessions/${this.sessionId}/tracks/new?streamDebug`)
+		const newTracksURL = new URL(`${this.endpoint}/sessions/${this.sessionId}/tracks/new`)
 		const newTracksResponse = await fetch(
 			newTracksURL.href,
 			{
@@ -59,7 +59,7 @@ class CallsSession {
 		const renegotiateBody = {
 			"sessionDescription": sdp
 		}
-		const renegotiateURL = new URL(`${this.endpoint}/sessions/${this.sessionId}/renegotiate?streamDebug`)
+		const renegotiateURL = new URL(`${this.endpoint}/sessions/${this.sessionId}/renegotiate`)
 		const renegotiateResponse = await fetch(renegotiateURL.href, {
 			method: 'PUT',
 			headers: this.headers,
@@ -74,7 +74,7 @@ async function CallsNewSession(baseURL: string, appID: string, appToken: string,
 		"Content-Type": "application/json",
 	}
 	const endpoint = `${baseURL}/${appID}`
-	const newSessionURL = new URL(`${endpoint}/sessions/new?streamDebug`)
+	const newSessionURL = new URL(`${endpoint}/sessions/new`)
 	if (thirdparty) {
 		newSessionURL.searchParams.set('thirdparty', 'true')
 	}
